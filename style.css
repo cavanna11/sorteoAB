@@ -1,0 +1,909 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Outfit:wght@300;400;600;800;900&display=swap');
+
+/* Variables de Diseño */
+:root {
+  --color-celeste: #74ACDF;
+  --color-celeste-dark: #4B8DC5;
+  --color-celeste-light: #EBF3FC;
+  --color-oro: #FFC72C;
+  --color-oro-dark: #D4A017;
+  --color-blanco: #FFFFFF;
+  --color-negro: #121212;
+  --color-gris-claro: #F4F4F6;
+  --color-gris-medio: #E2E2E6;
+  
+  --font-serif: 'Bodoni Moda', serif;
+  --font-sans: 'Outfit', sans-serif;
+  
+  --border-thick: 3px solid var(--color-negro);
+  --border-thin: 2px solid var(--color-negro);
+  --shadow-neo: 5px 5px 0px var(--color-negro);
+  --shadow-neo-active: 1px 1px 0px var(--color-negro);
+  --shadow-neo-large: 8px 8px 0px var(--color-negro);
+}
+
+/* Reset General */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #12131C;
+  color: var(--color-negro);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Contenedor Principal (Marco de Staging 9:16 en Escritorio) */
+.app-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 450px; /* Ancho típico de un celular premium */
+  height: 100vh;
+  max-height: 850px;
+  background-color: var(--color-blanco);
+  background-image: url('paper_texture.png');
+  background-size: cover;
+  background-position: center;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-neo-large);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Si está en modo Full Screen (por ejemplo en móviles o si el usuario lo activa) */
+@media (max-width: 500px) {
+  body {
+    background-color: var(--color-blanco);
+  }
+  .app-wrapper {
+    max-width: 100%;
+    height: 100vh;
+    max-height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.app-wrapper.fullscreen-mode {
+  max-width: 100% !important;
+  height: 100vh !important;
+  max-height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Overlay de Papel Arrugado (Sutil blending en CSS) */
+.paper-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.15;
+  z-index: 10;
+  background-image: radial-gradient(var(--color-negro) 0.5px, transparent 0.5px), 
+                    radial-gradient(var(--color-negro) 0.5px, var(--color-blanco) 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Contenido Principal */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  position: relative;
+  z-index: 2;
+  height: 0; /* Constrained flex-basis */
+  flex: 1;
+  min-height: 0;
+}
+
+/* Cabecera / Identidad de AB Burgers */
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  text-align: center;
+  z-index: 5;
+}
+
+.instagram-handle {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--color-blanco);
+  background: var(--color-negro);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: var(--border-thin);
+  box-shadow: 3px 3px 0px var(--color-celeste);
+  transform: rotate(-1deg);
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+/* Tres Estrellas Doradas */
+.stars-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.star {
+  color: var(--color-oro);
+  font-size: 24px;
+  filter: drop-shadow(2px 2px 0px var(--color-negro));
+  animation: starPulse 2s infinite ease-in-out;
+}
+
+.star:nth-child(2) {
+  font-size: 32px;
+  margin-bottom: 4px;
+  animation-delay: 0.3s;
+}
+
+.star:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+/* Logo AB BURGERS por Imagen */
+.logo-image-container {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.logo-image-container.winner-logo {
+  transform: rotate(1deg) scale(1.1);
+  margin-bottom: 24px;
+}
+
+.brand-logo-img {
+  width: 150px !important;
+  max-width: 100%;
+  height: auto !important;
+  mix-blend-mode: multiply; /* Mezclar el fondo blanco del logo con el papel arrugado */
+  display: block;
+}
+
+/* Títulos y Subtítulos */
+.title-mundial {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--color-negro);
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+.subtitle-mundial {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-celeste-dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Componentes de Formulario Neo-brutalistas */
+.card-neo {
+  background: var(--color-blanco);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-neo);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.textarea-neo {
+  width: 100%;
+  height: 120px;
+  border: var(--border-thin);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.textarea-neo:focus {
+  border-color: var(--color-celeste-dark);
+  box-shadow: 2px 2px 0px var(--color-negro);
+}
+
+.input-group-neo {
+  display: flex;
+  gap: 8px;
+}
+
+.input-neo {
+  flex: 1;
+  border: var(--border-thin);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+}
+
+.input-neo:focus {
+  border-color: var(--color-celeste-dark);
+}
+
+/* Botones */
+.btn-neo {
+  background: var(--color-celeste);
+  color: var(--color-negro);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 18px;
+  border: var(--border-thick);
+  border-radius: 8px;
+  box-shadow: var(--shadow-neo);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.1s ease;
+  user-select: none;
+}
+
+.btn-neo:hover {
+  background: var(--color-celeste-dark);
+}
+
+.btn-neo:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-neo-active);
+}
+
+.btn-neo.btn-primary {
+  background: var(--color-celeste);
+}
+
+.btn-neo.btn-secondary {
+  background: var(--color-blanco);
+}
+
+.btn-neo.btn-gold {
+  background: var(--color-oro);
+}
+
+.btn-neo.btn-gold:hover {
+  background: var(--color-oro-dark);
+}
+
+.btn-neo.btn-icon-only {
+  padding: 10px;
+  aspect-ratio: 1;
+}
+
+.btn-neo:disabled {
+  background: var(--color-gris-medio);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Contador de participantes */
+.counter-badge {
+  align-self: center;
+  background: var(--color-celeste-light);
+  border: var(--border-thin);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.counter-number {
+  color: var(--color-celeste-dark);
+}
+
+/* Lista visual de cargados */
+.participants-list-container {
+  flex: 1;
+  overflow-y: auto;
+  border: var(--border-thin);
+  border-radius: 8px;
+  padding: 10px;
+  background: #FCFCFD;
+  max-height: 250px;
+  min-height: 0; /* Allow shrinking in small screens */
+}
+
+.participants-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.participant-tag {
+  background: var(--color-blanco);
+  border: var(--border-thin);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: scaleIn 0.2s ease-out;
+}
+
+.participant-tag .remove-btn {
+  border: none;
+  background: none;
+  font-weight: 800;
+  cursor: pointer;
+  color: #E03E3E;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.participant-tag .remove-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Pantalla del Sorteo */
+.roulette-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Tambor / Slot Machine */
+.slot-machine-box {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 120px;
+  background: var(--color-blanco);
+  border: var(--border-thick);
+  border-radius: 16px;
+  box-shadow: var(--shadow-neo);
+  overflow: hidden;
+}
+
+/* Visor translúcido para centrar el nombre */
+.slot-machine-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.slot-machine-pointer {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 48px;
+  border-top: 2px dashed var(--color-oro-dark);
+  border-bottom: 2px dashed var(--color-oro-dark);
+  background: rgba(255, 199, 44, 0.1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slot-machine-pointer::before,
+.slot-machine-pointer::after {
+  content: '★';
+  position: absolute;
+  color: var(--color-oro);
+  font-size: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-shadow: 1px 1px 0px var(--color-negro);
+}
+
+.slot-machine-pointer::before {
+  left: 10px;
+}
+
+.slot-machine-pointer::after {
+  right: 10px;
+}
+
+/* Contenedor del listado de nombres que gira */
+.slot-names-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(0);
+}
+
+.slot-name-item {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-negro);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 32px;
+}
+
+/* Cuando se selecciona o se destaca */
+.slot-name-item.winner-highlight {
+  color: var(--color-oro-dark);
+  font-size: 22px;
+  text-shadow: 1px 1px 0px var(--color-negro);
+}
+
+/* Controles de Audio y Vista */
+.utility-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.utility-btn {
+  background: var(--color-blanco);
+  border: var(--border-thin);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--color-negro);
+  transition: all 0.1s ease;
+  font-size: 18px;
+}
+
+.utility-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--color-negro);
+}
+
+/* Pantalla de Ganador */
+.winner-screen {
+  justify-content: space-between;
+  align-items: center;
+  background-image: linear-gradient(135deg, var(--color-celeste-light) 0%, var(--color-blanco) 100%);
+}
+
+.winner-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  min-height: 0; /* Allow shrinking */
+}
+
+.winner-badge-title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 40px;
+  text-transform: uppercase;
+  color: var(--color-negro);
+  letter-spacing: 2px;
+  line-height: 1;
+  text-align: center;
+  margin-bottom: 10px;
+  background: var(--color-celeste);
+  padding: 4px 20px;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-neo);
+  transform: rotate(-1deg);
+}
+
+.winner-name-container {
+  width: 100%;
+  text-align: center;
+  margin: 30px 0;
+  padding: 20px 10px;
+  background: var(--color-blanco);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-neo-large);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  animation: pulseScale 1.5s infinite ease-in-out;
+}
+
+/* Rayas celestes y blancas deportivas de fondo en la tarjeta de ganador */
+.winner-name-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-celeste),
+    var(--color-celeste) 20px,
+    var(--color-blanco) 20px,
+    var(--color-blanco) 40px
+  );
+}
+
+.winner-name-text {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 38px;
+  color: var(--color-oro);
+  text-transform: uppercase;
+  word-wrap: break-word;
+  text-shadow: 
+    3px 3px 0px var(--color-negro), 
+    -1px -1px 0px var(--color-negro),  
+    1px -1px 0px var(--color-negro),
+    -1px 1px 0px var(--color-negro),
+    1px 1px 0px var(--color-negro);
+  letter-spacing: 1px;
+}
+
+.winner-footer-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-celeste-dark);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+
+/* Panel de Controles del Ganador */
+.winner-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+.winner-actions.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.winner-actions-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.winner-actions-row .btn-neo {
+  flex: 1;
+}
+
+/* Toggle del switch de eliminación del ganador anterior */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--color-gris-claro);
+  border: var(--border-thin);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-gris-medio);
+  border: var(--border-thin);
+  transition: .2s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: var(--color-negro);
+  transition: .2s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--color-celeste);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Indicador visual de controles ocultos */
+.hidden-controls-tip {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--color-blanco);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+  text-align: center;
+  width: 80%;
+}
+
+.hidden-controls-tip.visible {
+  opacity: 1;
+}
+
+/* Canvas para Confeti */
+#confetti-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Animaciones */
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(2px 2px 0px var(--color-negro));
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(3px 3px 0px var(--color-negro));
+  }
+}
+
+@keyframes pulseScale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments for shorter viewports (e.g. mobile or small windows) */
+@media (max-height: 760px) {
+  .brand-header {
+    margin-bottom: 12px;
+  }
+  .instagram-handle {
+    margin-bottom: 6px;
+    font-size: 14px;
+    padding: 4px 12px;
+  }
+  .title-mundial {
+    font-size: 22px;
+  }
+  .subtitle-mundial {
+    font-size: 11px;
+  }
+  .screen {
+    padding: 16px;
+  }
+  .card-neo {
+    padding: 12px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .textarea-neo {
+    height: 80px;
+    padding: 8px;
+  }
+  .input-neo {
+    padding: 8px 10px;
+  }
+  .btn-neo {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .winner-card {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .logo-image-container.winner-logo {
+    margin-bottom: 10px;
+  }
+  .brand-logo-img {
+    width: 100px !important;
+  }
+  .winner-badge-title {
+    font-size: 28px;
+    margin-bottom: 6px;
+    padding: 2px 14px;
+  }
+  .winner-name-container {
+    margin: 12px 0;
+    padding: 12px 8px;
+  }
+  .winner-name-text {
+    font-size: 28px;
+  }
+  .winner-footer-text {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .toggle-container {
+    padding: 6px 10px;
+  }
+  .winner-actions {
+    gap: 8px;
+  }
+  .participants-list-container {
+    max-height: 180px;
+  }
+}
+
+@media (max-height: 660px) {
+  .brand-header {
+    margin-bottom: 6px;
+  }
+  .instagram-handle {
+    font-size: 12px;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+  .title-mundial {
+    font-size: 18px;
+  }
+  .screen {
+    padding: 12px;
+  }
+  .card-neo {
+    padding: 10px;
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+  .textarea-neo {
+    height: 60px;
+    font-size: 13px;
+  }
+  .input-neo {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .btn-neo {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .winner-card {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+  .brand-logo-img {
+    width: 80px !important;
+  }
+  .winner-badge-title {
+    font-size: 22px;
+    padding: 2px 10px;
+  }
+  .winner-name-container {
+    margin: 8px 0;
+    padding: 10px 6px;
+  }
+  .winner-name-text {
+    font-size: 22px;
+  }
+  .winner-footer-text {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+  .participants-list-container {
+    max-height: 120px;
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sorteos AB Burgers - La Celeste y Blanca</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+
+  <div class="app-wrapper" id="appWrapper">
+    <!-- Overlay de Textura de Papel -->
+    <div class="paper-overlay"></div>
+
+    <!-- Canvas para Confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- CABECERA MARCA (Compartida por pantallas 1 y 2) -->
+    <header class="brand-header" id="brandHeader">
+      <div class="instagram-handle">@AB_Burgers</div>
+      <h1 class="title-mundial">¿Quién gana?</h1>
+      <p class="subtitle-mundial">Argentina vs. Argelia</p>
+    </header>
+
+    <!-- PANTALLA 1: CARGA DE PARTICIPANTES -->
+    <main class="screen active" id="screenCarga">
+      <div class="card-neo">
+        <label for="nombresInput" style="font-weight: 800; font-size: 14px; text-transform: uppercase;">Cargar
+          Participantes</label>
+        <p style="font-size: 12px; color: #666; margin-top: -6px;">Pegá la lista (un nombre por línea) o usá el
+          casillero de abajo.</p>
+
+        <textarea id="nombresInput" class="textarea-neo" placeholder="Nombre1&#10;Nombre2&#10;Nombre3..."></textarea>
+
+        <div class="input-group-neo">
+          <input type="text" id="nombreIndividual" class="input-neo" placeholder="Agregar uno solo..."
+            autocomplete="off">
+          <button class="btn-neo btn-primary btn-icon-only" id="btnAddIndividual" title="Agregar participante">
+            <strong>+</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contador de participantes -->
+      <div class="counter-badge" style="margin-bottom: 12px;">
+        <span>Participantes:</span>
+        <span class="counter-number" id="participantesCount">0</span>
+      </div>
+
+      <!-- Lista visual de eliminables -->
+      <div class="participants-list-container">
+        <ul class="participants-list" id="participantsList">
+          <!-- Dinámico -->
+        </ul>
+      </div>
+
+      <!-- Botón de acción al pie -->
+      <div style="margin-top: auto; padding-top: 16px;">
+        <button class="btn-neo btn-gold" id="btnIrAlSorteo" style="width: 100%; font-size: 16px;" disabled>
+          Continuar al Sorteo
+        </button>
+      </div>
+    </main>
+
+    <!-- PANTALLA 2: EL SORTEO EN VIVO (LA QUE SE GRABA) -->
+    <main class="screen" id="screenSorteo">
+      <div class="roulette-wrapper">
+        <h2 style="font-family: var(--font-serif); font-size: 24px; text-align: center; text-transform: uppercase;">
+          ¡Preparen las pantallas!
+        </h2>
+
+        <!-- Slot machine container -->
+        <div class="slot-machine-box">
+          <div class="slot-machine-pointer"></div>
+          <div class="slot-names-container" id="slotNamesContainer">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <button class="btn-neo btn-gold" id="btnSortear"
+          style="width: 100%; max-width: 280px; font-size: 18px; padding: 16px;">
+          ⚡ ¡Sortear! ⚡
+        </button>
+      </div>
+
+      <!-- Utilidades: Mute y Pantalla Completa -->
+      <div class="utility-bar">
+        <button class="utility-btn" id="btnMute" title="Silenciar / Activar sonido">🔊</button>
+        <button class="utility-btn" id="btnFullscreen" title="Pantalla Completa">📱</button>
+        <button class="utility-btn" id="btnVolverCarga" title="Volver a Cargar Participantes">⬅️</button>
+      </div>
+    </main>
+
+    <!-- PANTALLA 3: EL GANADOR (LA QUE SE SUBE) -->
+    <main class="screen winner-screen" id="screenGanador">
+      <div class="winner-card" id="winnerCaptureArea">
+        <!-- Logo en el resultado -->
+        <div class="stars-container">
+          <span class="star" style="animation-delay: 0s;">★</span>
+          <span class="star" style="animation-delay: 0.2s;">★</span>
+          <span class="star" style="animation-delay: 0.4s;">★</span>
+        </div>
+        <div class="logo-image-container winner-logo">
+          <img src="Logo.png" alt="AB Burgers Logo" class="brand-logo-img">
+        </div>
+
+        <div class="winner-badge-title">¡GANADOR!</div>
+
+        <!-- Tarjeta del ganador -->
+        <div class="winner-name-container">
+          <div class="winner-name-text" id="winnerNameDisplay">GANADOR</div>
+          <div class="winner-footer-text">🏆 Ganó una Cheeseburger Doble + Papas 🏆</div>
+        </div>
+      </div>
+
+      <!-- Acciones de administración del sorteo -->
+      <div class="winner-actions" id="winnerActionsPanel">
+        <!-- Switch para eliminar el ganador actual -->
+        <div class="toggle-container">
+          <span>Eliminar ganador para el próximo sorteo</span>
+          <label class="switch">
+            <input type="checkbox" id="chkRemoveWinner" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="winner-actions-row">
+          <button class="btn-neo btn-secondary" id="btnResortear">
+            🔄 Resortear
+          </button>
+          <button class="btn-neo btn-primary" id="btnDescargarPNG">
+            💾 Guardar PNG
+          </button>
+        </div>
+
+        <button class="btn-neo btn-gold" id="btnNuevoSorteo" style="width: 100%;">
+          🏠 Nuevo Sorteo
+        </button>
+
+        <button class="btn-neo btn-secondary" id="btnHideControls" style="width: 100%; font-size: 12px; padding: 6px;">
+          Ocultar Controles (Grabación limpia)
+        </button>
+      </div>
+    </main>
+
+    <!-- Indicador de controles ocultos -->
+    <div class="hidden-controls-tip" id="hiddenControlsTip">
+      Los controles están ocultos para que grabes la pantalla.<br>
+      <strong>Tocá cualquier parte de la pantalla</strong> para que vuelvan a aparecer.
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
